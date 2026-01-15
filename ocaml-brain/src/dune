@@ -1,0 +1,3 @@
+(library
+ (name benjy_brain)
+ (libraries yojson unix str))

@@ -1,0 +1,100 @@
+version: '3.8'
+
+services:
+  # ===========================================
+  # 🦀 RUST CORE - High-performance gateway
+  # ===========================================
+  rust-core:
+    build:
+      context: ./rust-core
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8080
+      - PYTHON_URL=http://python-agents:8000
+      - OCAML_URL=http://ocaml-brain:9000
+      - RUST_LOG=info
+    depends_on:
+      - python-agents
+      - ocaml-brain
+      - redis
+    networks:
+      - benjy-network
+    restart: unless-stopped
+
+  # ===========================================
+  # 🐍 PYTHON AGENTS - LLM orchestration
+  # ===========================================
+  python-agents:
+    build:
+      context: ./core
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8000
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - GOOGLE_AI_API_KEY=${GOOGLE_AI_API_KEY}
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - redis
+    networks:
+      - benjy-network
+    restart: unless-stopped
+
+  # ===========================================
+  # 🐫 OCAML BRAIN - Reasoning engine
+  # ===========================================
+  ocaml-brain:
+    build:
+      context: ./ocaml-brain
+      dockerfile: Dockerfile
+    ports:
+      - "9000:9000"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=9000
+    networks:
+      - benjy-network
+    restart: unless-stopped
+
+  # ===========================================
+  # 🗄️ REDIS - Memory & caching
+  # ===========================================
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - benjy-network
+    restart: unless-stopped
+
+  # ===========================================
+  # 🎨 FRONTEND - Benjy UI
+  # ===========================================
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - API_URL=http://localhost:8080
+    depends_on:
+      - rust-core
+    networks:
+      - benjy-network
+    restart: unless-stopped
+
+networks:
+  benjy-network:
+    driver: bridge
+
+volumes:
+  redis_data:
