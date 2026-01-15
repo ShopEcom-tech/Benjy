@@ -4,20 +4,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🧠 Benjy - AI Agent</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Benjy AI | Next-Gen Agent</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
     <style>
         :root {
-            --bg-primary: #0a0a0f;
-            --bg-secondary: #12121a;
-            --bg-tertiary: #1a1a2e;
-            --accent-primary: #6366f1;
-            --accent-secondary: #a855f7;
-            --accent-glow: rgba(99, 102, 241, 0.3);
-            --text-primary: #ffffff;
-            --text-secondary: #a1a1aa;
-            --border-color: rgba(255, 255, 255, 0.1);
-            --success: #22c55e;
+            --bg-dark: #0a0a0f;
+            --bg-card: rgba(18, 18, 28, 0.8);
+            --bg-input: rgba(30, 30, 45, 0.6);
+            --accent-1: #6366f1;
+            --accent-2: #8b5cf6;
+            --accent-3: #ec4899;
+            --accent-glow: rgba(99, 102, 241, 0.4);
+            --text-1: #ffffff;
+            --text-2: #a1a1aa;
+            --text-3: #71717a;
+            --border: rgba(255, 255, 255, 0.08);
+            --success: #10b981;
+            --warning: #f59e0b;
             --error: #ef4444;
         }
 
@@ -28,59 +33,257 @@
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg-primary);
-            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-1);
             min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ========== ANIMATED BACKGROUND ========== */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(236, 72, 153, 0.05) 0%, transparent 50%);
+            z-index: -2;
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* ========== LAYOUT ========== */
+        .app-container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* ========== SIDEBAR ========== */
+        .sidebar {
+            width: 280px;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid var(--border);
             display: flex;
             flex-direction: column;
+            padding: 1rem;
         }
 
-        /* === Header === */
-        .header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 1rem 2rem;
-            background: var(--bg-secondary);
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .logo {
+        .sidebar-header {
             display: flex;
             align-items: center;
             gap: 0.75rem;
-            font-size: 1.5rem;
-            font-weight: 700;
+            padding: 1rem;
+            margin-bottom: 1rem;
         }
 
-        .logo-icon {
-            width: 40px;
-            height: 40px;
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-            border-radius: 12px;
+        .logo-container {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
+            border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 1.5rem;
+            box-shadow: 0 8px 32px rgba(99, 102, 241, 0.3);
+            animation: pulse-glow 2s ease-in-out infinite alternate;
         }
 
-        .header-actions {
+        @keyframes pulse-glow {
+            from {
+                box-shadow: 0 8px 32px rgba(99, 102, 241, 0.3);
+            }
+
+            to {
+                box-shadow: 0 8px 48px rgba(139, 92, 246, 0.5);
+            }
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--text-1) 0%, var(--text-2) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .new-chat-btn {
             display: flex;
-            gap: 1rem;
             align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1rem;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 1.5rem;
         }
 
-        .status-badge {
+        .new-chat-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+        }
+
+        .conversations-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-3);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .conversations-list {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .conversation-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 0.25rem;
+        }
+
+        .conversation-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .conversation-item.active {
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .conversation-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--bg-input);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .conversation-info {
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .conversation-title {
+            font-size: 0.875rem;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .conversation-date {
+            font-size: 0.75rem;
+            color: var(--text-3);
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 2rem;
+        }
+
+        /* ========== HEADER ========== */
+        .main-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .model-selector {
             display: flex;
             align-items: center;
             gap: 0.5rem;
             padding: 0.5rem 1rem;
-            background: rgba(34, 197, 94, 0.1);
-            border: 1px solid rgba(34, 197, 94, 0.3);
-            border-radius: 9999px;
-            font-size: 0.875rem;
-            color: var(--success);
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .model-selector:hover {
+            border-color: var(--accent-1);
+        }
+
+        .model-badge {
+            padding: 0.25rem 0.5rem;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
         .status-dot {
@@ -96,93 +299,135 @@
             0%,
             100% {
                 opacity: 1;
+                transform: scale(1);
             }
 
             50% {
                 opacity: 0.5;
+                transform: scale(1.2);
             }
         }
 
-        /* === Main Container === */
-        .main-container {
-            display: flex;
-            flex: 1;
-            overflow: hidden;
-        }
-
-        /* === Chat Area === */
+        /* ========== CHAT AREA ========== */
         .chat-container {
             flex: 1;
-            display: flex;
-            flex-direction: column;
-            max-width: 900px;
-            margin: 0 auto;
-            width: 100%;
+            overflow-y: auto;
+            padding: 2rem 0;
         }
 
-        .chat-header {
-            padding: 2rem;
+        /* Empty State */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
             text-align: center;
         }
 
-        .avatar-container {
-            width: 100px;
-            height: 100px;
-            margin: 0 auto 1.5rem;
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-            border-radius: 50%;
+        .empty-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
+            border-radius: 30px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 3rem;
-            box-shadow: 0 0 60px var(--accent-glow);
-            animation: float 3s ease-in-out infinite;
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.4);
+            animation: float-slow 4s ease-in-out infinite;
         }
 
-        @keyframes float {
+        @keyframes float-slow {
 
             0%,
             100% {
-                transform: translateY(0);
+                transform: translateY(0) rotate(0deg);
             }
 
             50% {
-                transform: translateY(-10px);
+                transform: translateY(-15px) rotate(2deg);
             }
         }
 
-        .chat-title {
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
+        .empty-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(135deg, var(--text-1), var(--accent-1));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        .chat-subtitle {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
+        .empty-subtitle {
+            color: var(--text-2);
+            font-size: 1.1rem;
+            max-width: 400px;
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
         }
 
-        /* === Messages === */
-        .messages-container {
-            flex: 1;
-            overflow-y: auto;
-            padding: 1rem 2rem;
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            max-width: 500px;
+        }
+
+        .quick-action {
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            align-items: flex-start;
+            padding: 1.25rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
         }
 
+        .quick-action:hover {
+            border-color: var(--accent-1);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(99, 102, 241, 0.2);
+        }
+
+        .quick-action-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .quick-action-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .quick-action-desc {
+            font-size: 0.8rem;
+            color: var(--text-3);
+        }
+
+        /* Messages */
         .message {
             display: flex;
-            gap: 0.75rem;
-            max-width: 80%;
-            animation: fadeIn 0.3s ease;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            animation: slide-in 0.3s ease;
         }
 
-        @keyframes fadeIn {
+        @keyframes slide-in {
             from {
                 opacity: 0;
-                transform: translateY(10px);
+                transform: translateY(20px);
             }
 
             to {
@@ -192,57 +437,102 @@
         }
 
         .message.user {
-            align-self: flex-end;
             flex-direction: row-reverse;
         }
 
         .message-avatar {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.2rem;
+            font-size: 1.25rem;
             flex-shrink: 0;
         }
 
         .message.benjy .message-avatar {
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
         }
 
         .message.user .message-avatar {
-            background: var(--bg-tertiary);
+            background: var(--bg-input);
         }
 
         .message-content {
-            background: var(--bg-secondary);
-            padding: 0.875rem 1.25rem;
-            border-radius: 18px;
-            line-height: 1.5;
+            max-width: 75%;
         }
 
-        .message.benjy .message-content {
+        .message-bubble {
+            padding: 1rem 1.25rem;
+            border-radius: 18px;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .message.benjy .message-bubble {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
             border-bottom-left-radius: 4px;
         }
 
-        .message.user .message-content {
-            background: var(--accent-primary);
+        .message.user .message-bubble {
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
             border-bottom-right-radius: 4px;
         }
 
+        .message-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--text-3);
+        }
+
+        .message.user .message-meta {
+            justify-content: flex-end;
+        }
+
+        /* Code blocks */
+        .code-block {
+            background: #1e1e2e;
+            border-radius: 12px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .code-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            font-size: 0.8rem;
+            color: var(--text-3);
+        }
+
+        .code-content {
+            padding: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+        }
+
+        /* Typing indicator */
         .typing-indicator {
             display: flex;
+            align-items: center;
             gap: 0.25rem;
-            padding: 0.875rem 1.25rem;
+            padding: 1rem 1.25rem;
         }
 
         .typing-dot {
             width: 8px;
             height: 8px;
-            background: var(--text-secondary);
+            background: var(--accent-1);
             border-radius: 50%;
-            animation: typing 1.4s infinite;
+            animation: bounce 1.4s ease-in-out infinite;
         }
 
         .typing-dot:nth-child(2) {
@@ -253,7 +543,7 @@
             animation-delay: 0.4s;
         }
 
-        @keyframes typing {
+        @keyframes bounce {
 
             0%,
             60%,
@@ -262,190 +552,554 @@
             }
 
             30% {
-                transform: translateY(-10px);
+                transform: translateY(-8px);
             }
         }
 
-        /* === Input Area === */
+        /* ========== INPUT AREA ========== */
+        .input-area {
+            padding: 1.5rem 0 2rem;
+        }
+
         .input-container {
-            padding: 1.5rem 2rem;
-            background: var(--bg-secondary);
-            border-top: 1px solid var(--border-color);
+            position: relative;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
         }
 
-        .input-wrapper {
+        .input-container:focus-within {
+            border-color: var(--accent-1);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .input-tools {
             display: flex;
-            gap: 0.75rem;
-            background: var(--bg-tertiary);
-            border-radius: 16px;
+            gap: 0.5rem;
             padding: 0.75rem 1rem;
-            border: 1px solid var(--border-color);
-            transition: border-color 0.2s, box-shadow 0.2s;
+            border-bottom: 1px solid var(--border);
         }
 
-        .input-wrapper:focus-within {
-            border-color: var(--accent-primary);
-            box-shadow: 0 0 20px var(--accent-glow);
+        .tool-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.5rem 0.75rem;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-2);
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tool-btn:hover {
+            background: var(--accent-1);
+            color: white;
+            border-color: var(--accent-1);
+        }
+
+        .input-main {
+            display: flex;
+            align-items: flex-end;
+            padding: 1rem;
+            gap: 0.75rem;
         }
 
         .message-input {
             flex: 1;
             background: transparent;
             border: none;
-            color: var(--text-primary);
+            color: var(--text-1);
             font-size: 1rem;
             font-family: inherit;
             resize: none;
             outline: none;
+            min-height: 24px;
+            max-height: 200px;
         }
 
         .message-input::placeholder {
-            color: var(--text-secondary);
+            color: var(--text-3);
         }
 
-        .send-button {
-            width: 44px;
-            height: 44px;
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+        .send-btn {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
             border: none;
-            border-radius: 12px;
+            border-radius: 14px;
             color: white;
             font-size: 1.25rem;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: all 0.3s ease;
         }
 
-        .send-button:hover {
+        .send-btn:hover {
             transform: scale(1.05);
-            box-shadow: 0 0 20px var(--accent-glow);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
         }
 
-        .send-button:active {
+        .send-btn:active {
             transform: scale(0.95);
         }
 
-        /* === Tools Bar === */
-        .tools-bar {
+        .input-footer {
             display: flex;
-            gap: 0.5rem;
-            padding: 0.75rem 2rem;
-            overflow-x: auto;
+            justify-content: center;
+            padding: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--text-3);
         }
 
-        .tool-chip {
+        /* ========== RIGHT PANEL ========== */
+        .right-panel {
+            width: 300px;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border-left: 1px solid var(--border);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-section {
+            margin-bottom: 2rem;
+        }
+
+        .panel-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-3);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+
+        /* Personality Card */
+        .personality-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 16px;
+            padding: 1.25rem;
+        }
+
+        .personality-header {
             display: flex;
             align-items: center;
-            gap: 0.375rem;
-            padding: 0.5rem 0.875rem;
-            background: var(--bg-tertiary);
-            border: 1px solid var(--border-color);
-            border-radius: 9999px;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .personality-avatar {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .personality-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .personality-mood {
             font-size: 0.8rem;
-            color: var(--text-secondary);
-            cursor: pointer;
-            transition: all 0.2s;
-            white-space: nowrap;
+            color: var(--accent-2);
         }
 
-        .tool-chip:hover {
-            background: var(--accent-primary);
-            color: white;
-            border-color: var(--accent-primary);
+        .trait-bar {
+            margin-bottom: 0.75rem;
         }
 
-        /* === Responsive === */
-        @media (max-width: 768px) {
-            .header {
-                padding: 1rem;
-            }
+        .trait-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            margin-bottom: 0.25rem;
+        }
 
-            .messages-container {
-                padding: 1rem;
-            }
+        .trait-label span:last-child {
+            color: var(--text-3);
+        }
 
-            .message {
-                max-width: 90%;
-            }
+        .trait-track {
+            height: 6px;
+            background: var(--bg-input);
+            border-radius: 3px;
+            overflow: hidden;
+        }
 
-            .input-container {
-                padding: 1rem;
-            }
+        .trait-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+
+        .stat-card {
+            background: var(--bg-input);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-3);
+            margin-top: 0.25rem;
+        }
+
+        /* Tools */
+        .tools-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .tool-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: var(--bg-input);
+            border-radius: 10px;
+        }
+
+        .tool-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tool-info {
+            flex: 1;
+        }
+
+        .tool-name {
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .tool-status {
+            font-size: 0.7rem;
+            color: var(--success);
+        }
+
+        /* ========== SCROLLBAR ========== */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-3);
         }
     </style>
 </head>
 
 <body>
-    <!-- Header -->
-    <header class="header">
-        <div class="logo">
-            <div class="logo-icon">🧠</div>
-            <span>Benjy</span>
-        </div>
-        <div class="header-actions">
-            <div class="status-badge">
-                <span class="status-dot"></span>
-                <span>Online</span>
-            </div>
-        </div>
-    </header>
+    <!-- Animated Background -->
+    <div class="bg-gradient"></div>
+    <div class="particles" id="particles"></div>
 
-    <!-- Main -->
-    <main class="main-container">
-        <div class="chat-container">
-            <!-- Chat Header -->
-            <div class="chat-header">
-                <div class="avatar-container">😎</div>
-                <h1 class="chat-title">Hey! Je suis Benjy 👋</h1>
-                <p class="chat-subtitle">Ton assistant IA avec une vraie personnalité</p>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">🧠</div>
+                <span class="logo-text">Benjy</span>
             </div>
 
-            <!-- Messages -->
-            <div class="messages-container" id="messages">
-                <!-- Benjy's greeting -->
-                <div class="message benjy">
-                    <div class="message-avatar">🧠</div>
-                    <div class="message-content">
-                        Salut! 👋 Je suis Benjy, ton assistant IA. Je suis là pour t'aider avec tout ce dont tu as
-                        besoin. Je peux chercher sur le web, écrire du code, faire des calculs... et surtout, on peut
-                        just discuter! 😎
+            <button class="new-chat-btn" onclick="newChat()">
+                <span>✨</span>
+                <span>Nouvelle conversation</span>
+            </button>
+
+            <div class="conversations-title">Récent</div>
+            <div class="conversations-list">
+                <div class="conversation-item active">
+                    <div class="conversation-icon">💬</div>
+                    <div class="conversation-info">
+                        <div class="conversation-title">Création agent IA</div>
+                        <div class="conversation-date">Maintenant</div>
+                    </div>
+                </div>
+                <div class="conversation-item">
+                    <div class="conversation-icon">🐍</div>
+                    <div class="conversation-info">
+                        <div class="conversation-title">Script Python async</div>
+                        <div class="conversation-date">Hier</div>
+                    </div>
+                </div>
+                <div class="conversation-item">
+                    <div class="conversation-icon">🦀</div>
+                    <div class="conversation-info">
+                        <div class="conversation-title">API Rust performance</div>
+                        <div class="conversation-date">Il y a 2 jours</div>
+                    </div>
+                </div>
+                <div class="conversation-item">
+                    <div class="conversation-icon">🎨</div>
+                    <div class="conversation-info">
+                        <div class="conversation-title">Design UI moderne</div>
+                        <div class="conversation-date">Il y a 3 jours</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="model-selector">
+                    <span>🧠</span>
+                    <span>Benjy v2.0</span>
+                    <span class="model-badge">PRO</span>
+                    <span>▾</span>
+                </div>
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span style="color: var(--success); font-size: 0.875rem;">En ligne</span>
+                </div>
+            </header>
+
+            <div class="chat-container" id="chatContainer">
+                <!-- Empty State -->
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-avatar">😎</div>
+                    <h1 class="empty-title">Hey, je suis Benjy!</h1>
+                    <p class="empty-subtitle">
+                        Ton assistant IA nouvelle génération. Je peux coder, chercher, calculer, et surtout... on peut
+                        discuter !
+                    </p>
+                    <div class="quick-actions">
+                        <div class="quick-action"
+                            onclick="sendQuickMessage('Écris-moi un script Python qui scrape un site web')">
+                            <div class="quick-action-icon">💻</div>
+                            <div class="quick-action-title">Écrire du code</div>
+                            <div class="quick-action-desc">Python, JavaScript, Rust...</div>
+                        </div>
+                        <div class="quick-action" onclick="sendQuickMessage('Recherche les dernières news sur l\'IA')">
+                            <div class="quick-action-icon">🔍</div>
+                            <div class="quick-action-title">Recherche web</div>
+                            <div class="quick-action-desc">Infos en temps réel</div>
+                        </div>
+                        <div class="quick-action" onclick="sendQuickMessage('Explique-moi comment fonctionne un LLM')">
+                            <div class="quick-action-icon">📚</div>
+                            <div class="quick-action-title">Apprendre</div>
+                            <div class="quick-action-desc">Concepts tech & IA</div>
+                        </div>
+                        <div class="quick-action" onclick="sendQuickMessage('Calcule la racine carrée de 2^32 + 1')">
+                            <div class="quick-action-icon">🧮</div>
+                            <div class="quick-action-title">Calculer</div>
+                            <div class="quick-action-desc">Maths avancées</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Messages will be inserted here -->
+                <div id="messagesContainer" style="display: none;"></div>
+            </div>
+
+            <div class="input-area">
+                <div class="input-container">
+                    <div class="input-tools">
+                        <button class="tool-btn" onclick="useTool('code')">
+                            <span>💻</span>
+                            <span>Code</span>
+                        </button>
+                        <button class="tool-btn" onclick="useTool('search')">
+                            <span>🔍</span>
+                            <span>Web</span>
+                        </button>
+                        <button class="tool-btn" onclick="useTool('file')">
+                            <span>📁</span>
+                            <span>Fichier</span>
+                        </button>
+                        <button class="tool-btn" onclick="useTool('image')">
+                            <span>🖼️</span>
+                            <span>Image</span>
+                        </button>
+                    </div>
+                    <div class="input-main">
+                        <textarea class="message-input" id="messageInput" placeholder="Demande-moi n'importe quoi..."
+                            rows="1" onkeydown="handleKeyDown(event)" oninput="autoResize(this)"></textarea>
+                        <button class="send-btn" onclick="sendMessage()">
+                            ➤
+                        </button>
+                    </div>
+                </div>
+                <div class="input-footer">
+                    Benjy peut faire des erreurs. Vérifie les infos importantes.
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Panel -->
+        <aside class="right-panel">
+            <div class="panel-section">
+                <div class="panel-title">Personnalité</div>
+                <div class="personality-card">
+                    <div class="personality-header">
+                        <div class="personality-avatar">😎</div>
+                        <div>
+                            <div class="personality-name">Benjy</div>
+                            <div class="personality-mood" id="currentMood">🎭 Mood: Curieux</div>
+                        </div>
+                    </div>
+                    <div class="trait-bar">
+                        <div class="trait-label">
+                            <span>🧠 Intelligence</span>
+                            <span>95%</span>
+                        </div>
+                        <div class="trait-track">
+                            <div class="trait-fill" style="width: 95%;"></div>
+                        </div>
+                    </div>
+                    <div class="trait-bar">
+                        <div class="trait-label">
+                            <span>😄 Humour</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="trait-track">
+                            <div class="trait-fill" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                    <div class="trait-bar">
+                        <div class="trait-label">
+                            <span>💪 Helpfulness</span>
+                            <span>98%</span>
+                        </div>
+                        <div class="trait-track">
+                            <div class="trait-fill" style="width: 98%;"></div>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Tools Bar -->
-            <div class="tools-bar">
-                <div class="tool-chip" onclick="useTool('search')">🔍 Recherche</div>
-                <div class="tool-chip" onclick="useTool('code')">💻 Code</div>
-                <div class="tool-chip" onclick="useTool('calc')">🧮 Calcul</div>
-                <div class="tool-chip" onclick="useTool('file')">📁 Fichiers</div>
-            </div>
-
-            <!-- Input -->
-            <div class="input-container">
-                <div class="input-wrapper">
-                    <textarea class="message-input" id="messageInput" placeholder="Écris ton message..." rows="1"
-                        onkeydown="handleKeyDown(event)"></textarea>
-                    <button class="send-button" onclick="sendMessage()">➤</button>
+            <div class="panel-section">
+                <div class="panel-title">Session Stats</div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="messageCount">0</div>
+                        <div class="stat-label">Messages</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="toolsUsed">0</div>
+                        <div class="stat-label">Outils</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="tokensUsed">0</div>
+                        <div class="stat-label">Tokens</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="responseTime">0ms</div>
+                        <div class="stat-label">Latence</div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </main>
+
+            <div class="panel-section">
+                <div class="panel-title">Outils disponibles</div>
+                <div class="tools-list">
+                    <div class="tool-item">
+                        <div class="tool-icon">🔍</div>
+                        <div class="tool-info">
+                            <div class="tool-name">Web Search</div>
+                            <div class="tool-status">● Actif</div>
+                        </div>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-icon">💻</div>
+                        <div class="tool-info">
+                            <div class="tool-name">Code Executor</div>
+                            <div class="tool-status">● Actif</div>
+                        </div>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-icon">🧮</div>
+                        <div class="tool-info">
+                            <div class="tool-name">Calculator</div>
+                            <div class="tool-status">● Actif</div>
+                        </div>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-icon">📁</div>
+                        <div class="tool-info">
+                            <div class="tool-name">File Reader</div>
+                            <div class="tool-status">● Actif</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
 
     <script>
-        const messagesContainer = document.getElementById('messages');
-        const messageInput = document.getElementById('messageInput');
+        // Create particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
 
+        // State
         let sessionId = null;
+        let messageCount = 0;
+        let toolsUsed = 0;
         const API_URL = 'http://localhost:8000';
 
-        // Auto-resize textarea
-        messageInput.addEventListener('input', function () {
-            this.style.height = 'auto';
-            this.style.height = Math.min(this.scrollHeight, 150) + 'px';
-        });
+        const chatContainer = document.getElementById('chatContainer');
+        const messagesContainer = document.getElementById('messagesContainer');
+        const emptyState = document.getElementById('emptyState');
+        const messageInput = document.getElementById('messageInput');
+
+        function autoResize(textarea) {
+            textarea.style.height = 'auto';
+            textarea.style.height = Math.min(textarea.scrollHeight, 200) + 'px';
+        }
 
         function handleKeyDown(event) {
             if (event.key === 'Enter' && !event.shiftKey) {
@@ -454,35 +1108,75 @@
             }
         }
 
+        function hideEmptyState() {
+            emptyState.style.display = 'none';
+            messagesContainer.style.display = 'block';
+        }
+
         function addMessage(content, isUser = false) {
+            hideEmptyState();
+            messageCount++;
+            document.getElementById('messageCount').textContent = messageCount;
+
             const messageDiv = document.createElement('div');
             messageDiv.className = `message ${isUser ? 'user' : 'benjy'}`;
 
+            const time = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+
             messageDiv.innerHTML = `
                 <div class="message-avatar">${isUser ? '👤' : '🧠'}</div>
-                <div class="message-content">${content}</div>
+                <div class="message-content">
+                    <div class="message-bubble">${formatMessage(content)}</div>
+                    <div class="message-meta">
+                        <span>${time}</span>
+                        ${!isUser ? '<span>• Benjy v2.0</span>' : ''}
+                    </div>
+                </div>
             `;
 
             messagesContainer.appendChild(messageDiv);
-            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function formatMessage(content) {
+            // Simple code block detection
+            content = content.replace(/```(\w+)?\n([\s\S]*?)```/g, (match, lang, code) => {
+                return `<div class="code-block">
+                    <div class="code-header">
+                        <span>${lang || 'code'}</span>
+                        <span>📋 Copy</span>
+                    </div>
+                    <pre class="code-content">${escapeHtml(code.trim())}</pre>
+                </div>`;
+            });
+            return content;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
         }
 
         function showTyping() {
+            hideEmptyState();
             const typingDiv = document.createElement('div');
             typingDiv.className = 'message benjy';
             typingDiv.id = 'typing-indicator';
 
             typingDiv.innerHTML = `
                 <div class="message-avatar">🧠</div>
-                <div class="message-content typing-indicator">
-                    <span class="typing-dot"></span>
-                    <span class="typing-dot"></span>
-                    <span class="typing-dot"></span>
+                <div class="message-content">
+                    <div class="message-bubble typing-indicator">
+                        <span class="typing-dot"></span>
+                        <span class="typing-dot"></span>
+                        <span class="typing-dot"></span>
+                    </div>
                 </div>
             `;
 
             messagesContainer.appendChild(typingDiv);
-            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            chatContainer.scrollTop = chatContainer.scrollHeight;
         }
 
         function hideTyping() {
@@ -494,13 +1188,12 @@
             const message = messageInput.value.trim();
             if (!message) return;
 
-            // Add user message
             addMessage(message, true);
             messageInput.value = '';
             messageInput.style.height = 'auto';
 
-            // Show typing
             showTyping();
+            const startTime = Date.now();
 
             try {
                 const response = await fetch(`${API_URL}/api/chat`, {
@@ -516,27 +1209,62 @@
                 const data = await response.json();
                 hideTyping();
 
+                const latency = Date.now() - startTime;
+                document.getElementById('responseTime').textContent = latency + 'ms';
+
                 if (data.success) {
                     sessionId = data.session_id;
                     addMessage(data.message);
+
+                    // Update mood
+                    if (data.mood) {
+                        const moods = {
+                            happy: '😊 Mood: Heureux',
+                            focused: '🎯 Mood: Concentré',
+                            curious: '🤔 Mood: Curieux',
+                            playful: '😄 Mood: Joueur',
+                            empathetic: '💜 Mood: Empathique'
+                        };
+                        document.getElementById('currentMood').textContent = moods[data.mood] || '🎭 Mood: Normal';
+                    }
                 } else {
-                    addMessage(data.error || "Oops, quelque chose s'est mal passé 😅");
+                    addMessage(data.error || "Hmm, quelque chose s'est mal passé 😅");
                 }
             } catch (error) {
                 hideTyping();
-                addMessage("Je n'arrive pas à me connecter au serveur 😅 Vérifie que le backend tourne!");
+                addMessage("Je n'arrive pas à me connecter au serveur 😅 Lance le backend avec: `uvicorn core.api.main:app --reload`");
             }
         }
 
+        function sendQuickMessage(msg) {
+            messageInput.value = msg;
+            sendMessage();
+        }
+
         function useTool(toolName) {
+            toolsUsed++;
+            document.getElementById('toolsUsed').textContent = toolsUsed;
+
             const prompts = {
+                code: "Écris du code Python pour ",
                 search: "Recherche sur le web: ",
-                code: "Écris du code Python pour: ",
-                calc: "Calcule: ",
-                file: "Lis le fichier: "
+                file: "Lis le fichier: ",
+                image: "Génère une image de "
             };
             messageInput.value = prompts[toolName] || "";
             messageInput.focus();
+        }
+
+        function newChat() {
+            sessionId = null;
+            messageCount = 0;
+            toolsUsed = 0;
+            messagesContainer.innerHTML = '';
+            messagesContainer.style.display = 'none';
+            emptyState.style.display = 'flex';
+            document.getElementById('messageCount').textContent = '0';
+            document.getElementById('toolsUsed').textContent = '0';
+            document.getElementById('responseTime').textContent = '0ms';
         }
     </script>
 </body>
